@@ -37,8 +37,9 @@ local function get_default_luarocks_binary(rocks_path)
     local luarocks_glob =
         vim.fs.joinpath(rocks_path, "lib", "luarocks", "rocks-5.1", "luarocks", "*", "bin", "luarocks")
     local default_luarocks_path = vim.fn.glob(luarocks_glob)
-    if vim.fn.executable(default_luarocks_path) == 1 then
-        return { default_luarocks_path }
+    local nvim_binary = vim.v.argv[1] or "nvim"
+    if vim.fn.executable(nvim_binary) == 1 then
+        return { nvim_binary, "-l", default_luarocks_path }
     end
     return { "luarocks" }
 end
